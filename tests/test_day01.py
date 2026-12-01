@@ -27,3 +27,7 @@ EXAMPLE = [
 
 def test_part1():
     assert day01.part1(EXAMPLE) == 186276
+
+
+def test_part2():
+    assert day01.part2(EXAMPLE) == 193050

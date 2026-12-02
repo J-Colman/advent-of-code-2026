@@ -1,10 +1,11 @@
 import math
 from collections import Counter
-from pathlib import Path
+
+from aoc.utils.parse import tokens
 
 
 def parse(text: str) -> list[str]:
-    return text.split()
+    return tokens(text)
 
 
 def counts_of(numbers: list[str]) -> Counter[str]:
@@ -28,14 +29,3 @@ def part2(numbers: list[str]) -> int:
     least_3 = top_all[-3:]
     values, _ = zip(*least_3)
     return product_of(values)
-
-
-def main() -> None:
-    text = Path("inputs/day01.txt").read_text()
-    numbers = parse(text)
-    print("part 1:", part1(numbers))
-    print("part 2:", part2(numbers))
-
-
-if __name__ == "__main__":
-    main()

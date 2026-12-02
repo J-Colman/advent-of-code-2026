@@ -24,11 +24,17 @@ def main(day: int, part: int | None) -> None:
     data = module.parse(read_input(day))
 
     for p in (1, 2):
-        if part in (None, p):
-            start = time.perf_counter()
-            answer = getattr(module, f"part{p}")(data)
-            elapsed = (time.perf_counter() - start) * 1000
-            click.echo(f"part {p}: {answer}  ({elapsed:.1f} ms)")
+        if part not in (None, p):
+            continue
+        solve = getattr(module, f"part{p}", None)
+        if solve is None:
+            if part == p:
+                raise click.UsageError(f"day {day} has no part {p} yet")
+            continue
+        start = time.perf_counter()
+        answer = solve(data)
+        elapsed = (time.perf_counter() - start) * 1000
+        click.echo(f"part {p}: {answer}  ({elapsed:.1f} ms)")
 
 
 if __name__ == "__main__":

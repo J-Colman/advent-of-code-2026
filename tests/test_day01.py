@@ -1,4 +1,4 @@
-from aoc import day01
+from aoc.days import day01
 
 EXAMPLE = [
     "57",

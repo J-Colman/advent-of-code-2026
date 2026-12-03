@@ -10,7 +10,6 @@ def part1(program: str) -> int:
     current = INDEX["r"]
     total = 0
     for colour in program:
-        distance = (INDEX[colour] - current - 1) % 6 + 1
-        total += distance
+        total += (INDEX[colour] - current - 1) % 6 + 1
         current = INDEX[colour]
     return total
